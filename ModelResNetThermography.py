@@ -58,15 +58,15 @@ def Dataset_loader(DIR, RESIZE):
             IMG.append(np.array(img))           
     return IMG
 
-# Cargar imágenes y etiquetas
-artrosis_train = np.array(Dataset_loader('Bd/Arthrosis', 224))
-artritis_train = np.array(Dataset_loader('Bd/Arthritis', 224))
-artrosis_test = np.array(Dataset_loader('Bd/test-arthrosis', 224))
-artritis_test = np.array(Dataset_loader('Bd/test-arthritis', 224))
-sanos_train = np.array(Dataset_loader('Bd/Healthy', 224))
-sanos_test = np.array(Dataset_loader('Bd/Healthy-test', 224))
+# Load images and labels
+artrosis_train = np.array(Dataset_loader('dataset/Arthrosis', 224))
+artritis_train = np.array(Dataset_loader('dataset/Arthritis', 224))
+artrosis_test = np.array(Dataset_loader('dataset/test-arthrosis', 224))
+artritis_test = np.array(Dataset_loader('dataset/test-arthritis', 224))
+sanos_train = np.array(Dataset_loader('dataset/Healthy', 224))
+sanos_test = np.array(Dataset_loader('dataset/Healthy-test', 224))
 
-# Etiquetas
+# Labels
 artrosis_train_label = np.zeros(len(artrosis_train))
 artritis_train_label = np.ones(len(artritis_train))
 sanos_train_label = np.full(len(sanos_train), 2)
@@ -74,13 +74,13 @@ artrosis_test_label = np.zeros(len(artrosis_test))
 artritis_test_label = np.ones(len(artritis_test))
 sanos_test_label = np.full(len(sanos_test), 2)
 
-# Combinar datos y etiquetas
+# Bombining data and labels
 x_train = np.concatenate((artritis_train, artrosis_train, sanos_train), axis=0)
 x_test = np.concatenate((artritis_test, artrosis_test, sanos_test), axis=0)
 y_train = np.concatenate((artrosis_train_label, artritis_train_label, sanos_train_label), axis=0)
 y_test = np.concatenate((artrosis_test_label, artritis_test_label, sanos_test_label), axis=0)
 
-# Aleatorizar datos de entrenamiento y prueba
+# traing and test data randomization
 s_train = np.arange(x_train.shape[0])
 np.random.shuffle(s_train)
 x_train = x_train[s_train]
@@ -91,11 +91,11 @@ np.random.shuffle(s_test)
 x_test = x_test[s_test]
 y_test = y_test[s_test]
 
-# Convertir etiquetas a categóricas
+# Converting labels to categories
 y_train = to_categorical(y_train, num_classes=3)
 y_test = to_categorical(y_test, num_classes=3)
 
-# Dividir conjunto de entrenamiento en entrenamiento y validación
+# Dividing train and validation sets
 x_train, x_val, y_train, y_val = train_test_split(   
     x_train, y_train, 
     test_size=0.2, 
@@ -103,7 +103,7 @@ x_train, x_val, y_train, y_val = train_test_split(
     random_state=11
 )
 
-# Visualización de imágenes
+# Visualizing images
 fig, axs = plt.subplots(3, 4, figsize=(12, 12))
 fig.suptitle("Sample images from the Train set")
 class_names = ['Arthrosis', 'Arthritis', 'Healthy']
@@ -717,6 +717,7 @@ print("Classification Report:\n", classification_report(y_true_classes, y_pred_c
 # Visualización de las primeras 10 imágenes mal clasificadas
 cm_plot_labels = ['Arthritis', 'Arthrosis', 'Healthy']  # Etiquetas de tus clases
 show_misclassified_images(x_test, y_true_classes, y_pred_classes, cm_plot_labels)
+
 
 
 
